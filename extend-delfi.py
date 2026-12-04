@@ -52,6 +52,10 @@ with open(stopstxt, mode ='r') as csvfile:
    
       print(i)
 
+for s in existing.values():
+  if s['parent_station'] == s['stop_id']:
+    s['parent_station'] = ''
+
 with open(stopstxt, 'w') as csvfile:
   writer = csv.DictWriter(csvfile, delimiter=',', fieldnames=["stop_id","stop_code","stop_name","stop_desc","stop_lat","stop_lon","location_type","parent_station","wheelchair_boarding","platform_code","level_id"],
                             quotechar='"', quoting=csv.QUOTE_ALL)
